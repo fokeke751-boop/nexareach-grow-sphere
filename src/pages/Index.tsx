@@ -10,7 +10,7 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background overflow-x-hidden max-w-[100vw] relative">
       <div 
-        className="fixed inset-0 z-0 opacity-[0.08]"
+        className="fixed inset-0 z-0 opacity-40"
         style={{
           backgroundImage: 'url(/images/network-bg.jpg)',
           backgroundSize: 'cover',
