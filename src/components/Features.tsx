@@ -16,9 +16,9 @@ const Features = () => {
     { 
       loop: true,
       align: "start",
-      dragFree: false
+      dragFree: true
     },
-    [Autoplay({ delay: 3000, stopOnInteraction: false, stopOnMouseEnter: false })]
+    [Autoplay({ delay: 0, stopOnInteraction: false, stopOnMouseEnter: false, playOnInit: true })]
   );
 
   const features = [
