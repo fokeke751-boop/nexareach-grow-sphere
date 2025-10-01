@@ -10,13 +10,13 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background overflow-x-hidden max-w-[100vw] relative">
       <div 
-        className="fixed inset-0 z-0 opacity-[0.015]"
+        className="fixed inset-0 z-0 opacity-[0.08]"
         style={{
           backgroundImage: 'url(/images/network-bg.jpg)',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat',
-          filter: 'brightness(0.3)'
+          filter: 'brightness(0.4)'
         }}
       />
       <div className="relative z-10">
