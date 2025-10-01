@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import automationImage from "@/assets/automation-workflow.jpg";
 import analyticsImage from "@/assets/facebook-analytics.jpg";
 import schedulingImage from "@/assets/content-calendar.jpg";
-import engagementImage from "@/assets/instagram-engagement.jpg";
+import engagementImage from "@/assets/instagram-engagement.png";
 import {
   Carousel,
   CarouselContent,
@@ -16,9 +16,9 @@ const Features = () => {
     { 
       loop: true,
       align: "start",
-      dragFree: true
+      dragFree: false
     },
-    [Autoplay({ delay: 3000, stopOnInteraction: false })]
+    [Autoplay({ delay: 3000, stopOnInteraction: false, stopOnMouseEnter: false })]
   );
 
   const features = [
