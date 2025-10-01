@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import automationImage from "@/assets/automation-workflow.jpg";
 import analyticsImage from "@/assets/facebook-analytics.jpg";
 import schedulingImage from "@/assets/content-calendar.jpg";
@@ -6,11 +7,20 @@ import {
   Carousel,
   CarouselContent,
   CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
 } from "@/components/ui/carousel";
+import useEmblaCarousel from "embla-carousel-react";
+import Autoplay from "embla-carousel-autoplay";
 
 const Features = () => {
+  const [emblaRef, emblaApi] = useEmblaCarousel(
+    { 
+      loop: true,
+      align: "start",
+      dragFree: true
+    },
+    [Autoplay({ delay: 3000, stopOnInteraction: false })]
+  );
+
   const features = [
     {
       title: "Smart Automation",
@@ -56,16 +66,10 @@ const Features = () => {
           {/* Right Fade */}
           <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
 
-          <Carousel
-            opts={{
-              align: "start",
-              loop: true,
-            }}
-            className="w-full"
-          >
-            <CarouselContent className="-ml-4">
+          <div className="overflow-hidden" ref={emblaRef}>
+            <div className="flex">
               {features.map((feature) => (
-                <CarouselItem key={feature.title} className="pl-4 md:basis-1/2 lg:basis-1/3">
+                <div key={feature.title} className="flex-[0_0_100%] min-w-0 pl-4 md:flex-[0_0_50%] lg:flex-[0_0_33.333%]">
                   <div className="p-6 space-y-6">
                     {/* Feature Info */}
                     <div className="text-center space-y-4">
@@ -87,12 +91,10 @@ const Features = () => {
                       <div className="absolute inset-0 bg-gradient-to-t from-background/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     </div>
                   </div>
-                </CarouselItem>
+                </div>
               ))}
-            </CarouselContent>
-            <CarouselPrevious className="left-4 z-20" />
-            <CarouselNext className="right-4 z-20" />
-          </Carousel>
+            </div>
+          </div>
         </div>
 
         {/* Call to Action */}
